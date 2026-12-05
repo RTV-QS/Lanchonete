@@ -155,7 +155,7 @@ class CarrinhoE2E {
     }
 
     @Test
-    @Disabled("Lanchonete#15: pedido é registrado em nome do cliente informado na requisição, não do cliente logado")
+    @Disabled("Lanchonete#20: pedido é registrado em nome do cliente informado na requisição, não do cliente logado")
     @DisplayName("CT-CR-19 (segurança): cliente logado não registra pedido em nome de outro cliente")
     void ctCr19PedidoEmNomeDeOutroCliente() throws Exception {
         int idVitima = inserirCliente("vitima" + sufixo);
