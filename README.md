@@ -14,6 +14,24 @@
 > | Consulta do cardápio | Thiago Moutinho | [relatório de execução](docs/entrega1/testes-manuais/Cardapio/TestPlanExecutionReportCardapio.pdf) · [métricas](docs/entrega1/testes-manuais/Cardapio/GeneralTestPlanReportCardapio.pdf) · [plano](docs/entrega1/testes-manuais/Cardapio/TestPlanReportCardapio.pdf) · [casos (XML)](docs/entrega1/testes-manuais/Cardapio/testlink-cardapio.xml) · [planilha CT-CM](docs/entrega1/testes-manuais/Cardapio/casos-teste-CT-CM.csv) |
 > | Cadastro e login do cliente | Leonardo Vaz | [relatório de execução](docs/entrega1/testes-manuais/CadastroLogin/TestPlanExecutionReportCadastroLogin.pdf) · [métricas](docs/entrega1/testes-manuais/CadastroLogin/GeneralTestPlanReportCadastroLogin.pdf) · [plano](docs/entrega1/testes-manuais/CadastroLogin/TestPlanReportCadastroLogin.pdf) · [casos (XML)](docs/entrega1/testes-manuais/CadastroLogin/testlink-cadastro-login.xml) · [planilha CT-AL](docs/entrega1/testes-manuais/CadastroLogin/casos-teste-CT-AL.csv) · [verificação de backend](docs/entrega1/testes-manuais/CadastroLogin/verificacao-backend-cadastro-login.md) |
 >
+> Na **Entrega 2** (testes de sistema com Selenium):
+>
+> | Funcionalidade | Responsável | Artefatos |
+> | --- | --- | --- |
+> | Carrinho e finalização do pedido | Rafaella Lenzi | [`CarrinhoE2E`](src/test/java/e2e/CarrinhoE2E.java) (CT-CR-01, 07, 08 e 19) · [screenshots](docs/entrega2/e2e) |
+>
+> Os testes E2E ficam no profile `e2e` do Maven, porque precisam da aplicação no ar. No
+> Codespaces, com a aplicação no ar (`docker-compose up --build -d`) e o Chrome instalado:
+>
+> ```bash
+> wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+> sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+> mvn verify -Pe2e
+> ```
+>
+> Para a Entrega 2, o `Dockerfile` passou a empacotar com `-Dmaven.test.skip=true`: a imagem
+> de build usa JDK 8 e não compila os testes, que usam Java 11 por causa do Selenium 4.
+>
 > [Defeitos reportados](https://github.com/RTV-QS/Lanchonete/issues) ·
 > [TestLink e ambiente](testlink/) ·
 > [Ambiente local no Windows](docker-compose.windows.yml)
