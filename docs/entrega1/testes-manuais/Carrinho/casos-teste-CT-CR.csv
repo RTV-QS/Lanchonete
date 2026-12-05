@@ -42,3 +42,7 @@ CT-CR-17,Voltar da tela de pagamento,Transição de estado,Domínio,"Ambiente pr
 2. Clicar em ""Voltar para os Pedidos"".","X-Teste (R$ 10,00)","A lista de pedidos reaparece com quantidade 2 e total R$ 20,00.",Conforme o esperado,Passou,,TestLink LO-17
 CT-CR-18,Resumo do pedido,Partição de equivalência,Domínio,"Ambiente preparado (aba Preparação); cliente logado; X-Teste (R$ 10,00) com quantidade 2 e Suco Teste (R$ 5,00) com quantidade 1","1. Avançar para o pagamento.
 2. Conferir o resumo do pedido.","X-Teste (R$ 10,00) (2) e Suco Teste (R$ 5,00) (1)","O resumo mostra cada item com quantidade e valor (2 × R$ 10,00 e 1 × R$ 5,00) e o total R$ 25,00.",Conforme o esperado,Passou,,TestLink LO-18
+CT-CR-19,Pedido em nome de outro cliente (segurança),Partição de equivalência,Domínio,"Ambiente preparado; dois clientes cadastrados (A, logado, e B); lanche de R$ 10,00 no carrinho de A","1. No console do navegador, trocar o id do cliente do pedido pelo id de B (dados['id'] = <id de B>).
+2. Avançar para o pagamento, selecionar Crédito e Em casa.
+3. Finalizar.
+4. Consultar os pedidos de B no banco.","Lanche de teste (R$ 10,00); id do cliente B",O pedido é registrado em nome de A (dono do token de login) ou a requisição é recusada. Nenhum pedido é criado para B.,"O pedido foi registrado em nome de B, com a mensagem ""Pedido Salvo com Sucesso!"". O servlet comprar usa o id enviado no corpo da requisição, sem conferir com o token.",Falhou,Lanchonete#20,Automatizado: CarrinhoE2E.ctCr19PedidoEmNomeDeOutroCliente (Entrega 2); screenshots em docs/entrega2/e2e
