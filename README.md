@@ -18,7 +18,8 @@
 >
 > | Funcionalidade | Responsável | Artefatos |
 > | --- | --- | --- |
-> | Carrinho e finalização do pedido | Rafaella Lenzi | [`CarrinhoE2E`](src/test/java/e2e/CarrinhoE2E.java) (CT-CR-01, 07, 08 e 19) · [screenshots](docs/entrega2/e2e) |
+> | Carrinho e finalização do pedido | Rafaella Lenzi | [`CarrinhoE2E`](src/test/java/e2e/CarrinhoE2E.java) (CT-CR-01, 07, 08 e 19) · [screenshots](docs/entrega2/e2e/carrinho-screenshots) |
+> | Cadastro e login do cliente | Leonardo Vaz | [`CadastroLoginE2E`](src/test/java/e2e/CadastroLoginE2E.java) (CT-AL-01, 02, 07, 13 e 17) · [screenshots](docs/entrega2/e2e/cadastro-login-screenshots) |
 >
 > Os testes E2E ficam no profile `e2e` do Maven, porque precisam da aplicação no ar. No
 > Codespaces, com a aplicação no ar (`docker-compose up --build -d`) e o Chrome instalado:
@@ -27,6 +28,13 @@
 > wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 > sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
 > mvn verify -Pe2e
+> ```
+>
+> Se a aplicação não estiver em `localhost` — por exemplo, nos contêineres dentro do WSL com o
+> Maven rodando no Windows — `CadastroLoginE2E` aceita o endereço por parâmetro:
+>
+> ```bash
+> mvn verify -Pe2e -Dlanchonete.host=172.17.53.3
 > ```
 >
 > Para a Entrega 2, o `Dockerfile` passou a empacotar com `-Dmaven.test.skip=true`: a imagem
